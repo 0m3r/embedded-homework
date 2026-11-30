@@ -1,6 +1,7 @@
 # Embedded Homework
 
-Домашні роботи з embedded-розробки на ESP32-S3, C++ та PlatformIO.
+Домашні роботи з embedded-розробки на ESP32-S3 і STM32F411, C++ та
+PlatformIO.
 
 ## Структура
 
@@ -20,10 +21,13 @@
 | 12 | Модуль 2.4 — Hardware Interrupts | [Debounce](lesson-12) |
 | 13 | Модуль 2.5 — Таймери | [Керування витяжним вентилятором](lesson-13) |
 | 2.6 | Debounce таймерами | [STM32 та ESP32-S3](module-2.6) |
+| 2.7 | Мініпроєкт «Світлофор» | [STM32 та ESP32-S3](module-2.7) |
+| 3.1 | Аналогові сигнали та АЦП | [STM32 + фоторезистор](module-3.1) |
 
 Практичні завдання зберігаються як окремі PlatformIO-проєкти або локальні бібліотеки, які підключаються до головного проєкту для збірки та прошивки.
 
-## Плата
+## Плати та frameworks
 
 - Freenove ESP32-S3 WROOM
-- Arduino framework
+- WeAct BlackPill STM32F411CE
+- Arduino, ESP-IDF та STM32Cube HAL
