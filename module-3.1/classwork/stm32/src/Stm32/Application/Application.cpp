@@ -35,11 +35,13 @@ void Application::update()
 {
     const auto now = HAL_GetTick();
 
-    AnalogReading reading = {};
-    if (reader_.read(reading)) {
+    LdrReading reading = {};
+    if (ldr_.update(reading)) {
         latest_ = reading;
+        if (!hasReading_ || reading.stateChanged) {
+            reading.dark ? led_.on() : led_.off();
+        }
         hasReading_ = true;
-        updateLightState();
     }
 
     if (hasReading_ && now - lastReportMs_ >= Config::ReportPeriodMs) {
@@ -57,17 +59,6 @@ void Application::onAdcConversionComplete(ADC_HandleTypeDef* adc)
     }
 }
 
-void Application::updateLightState()
-{
-    if (!dark_ && latest_.averageRaw < Config::DarkThreshold) {
-        dark_ = true;
-        led_.on();
-    } else if (dark_ && latest_.averageRaw > Config::LightThreshold) {
-        dark_ = false;
-        led_.off();
-    }
-}
-
 void Application::report()
 {
     if (row_ != 0 && row_ % 20U == 0) {
@@ -79,17 +70,15 @@ void Application::report()
 
     char message[96] = {};
     char binary[13] = {};
-    formatBinary12(latest_.raw, binary);
-    const auto lightPercent =
-        static_cast<std::uint32_t>(latest_.averageRaw) * 100U / 4'095U;
+    formatBinary12(latest_.analog.raw, binary);
     std::snprintf(
         message,
         sizeof(message),
         "%4u | %5u | %4lu | %3lu %% | %3s | %s\r\n",
-        latest_.raw,
-        latest_.averageRaw,
-        static_cast<unsigned long>(latest_.millivolts),
-        static_cast<unsigned long>(lightPercent),
+        latest_.analog.raw,
+        latest_.analog.averageRaw,
+        static_cast<unsigned long>(latest_.analog.millivolts),
+        static_cast<unsigned long>(latest_.lightPercent),
         led_.isOn() ? "ON" : "OFF",
         binary);
     logger_.log(message);

@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "Core/Analog/AnalogReader.hpp"
+#include "Core/Sensor/Ldr.hpp"
 #include "Hardware/DebugLogger.hpp"
 #include "Hardware/Led.hpp"
 #include "Hardware/Stm32AnalogInput.hpp"
@@ -16,20 +17,23 @@ public:
     void onAdcConversionComplete(ADC_HandleTypeDef* adc);
 
 private:
-    void updateLightState();
     void report();
 
     Stm32AnalogInput analogInput_{
         Board::adc(),
         Config::ReferenceMillivolts};
     AnalogReader reader_{analogInput_};
+    Ldr ldr_{
+        reader_,
+        Config::DarkThreshold,
+        Config::LightThreshold,
+        LdrDividerOrientation::BrighterIsHigher};
     Led led_{GPIOA, GPIO_PIN_1, true};
     DebugLogger logger_{Board::uart()};
-    AnalogReading latest_{};
+    LdrReading latest_{};
     std::uint32_t lastReportMs_ = 0;
     std::uint32_t row_ = 0;
     bool hasReading_ = false;
-    bool dark_ = false;
 };
 
 extern "C" void appInit();

@@ -8,6 +8,7 @@
 struct AnalogReading {
     std::uint16_t raw;
     std::uint16_t averageRaw;
+    std::uint16_t maxCode;
     std::uint32_t millivolts;
 };
 

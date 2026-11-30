@@ -94,8 +94,11 @@ TIM2 update, 50 Hz
   -> IAnalogInput
   -> AnalogReader
   -> MovingAverage<16>
+  -> Ldr
+       -> divider normalization
+       -> relative light %
+       -> dark/light hysteresis
   -> Application
-       -> hysteresis
        -> LED PA1
   -> DebugLogger
        -> USB CDC
@@ -110,6 +113,7 @@ ADC ISR лише зберігає sample і позначає його досту
 - `IAnalogInput` — hardware contract;
 - `MovingAverage` — reusable фільтр;
 - `AnalogReader` — читання, усереднення і raw-to-millivolts conversion.
+- `Ldr` — орієнтація подільника, relative light і гістерезис.
 
 STM32-specific конфігурація ADC, GPIO та clock залишається у
 `Stm32/Platform` і `Stm32/Hardware`.

@@ -16,6 +16,7 @@ bool AnalogReader::read(AnalogReading& reading)
     reading = {
         raw,
         averageRaw,
+        input_.maxCode(),
         toMillivolts(
             averageRaw,
             input_.maxCode(),
