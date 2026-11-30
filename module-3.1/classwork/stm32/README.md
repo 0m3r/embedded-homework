@@ -24,12 +24,12 @@ UART adapter:
 
 ```text
 PA2 (USART2 TX) ──> USB-UART RX
-PA3 (USART2 RX) <── USB-UART TX
 GND             ─── USB-UART GND
 ```
 
-UART parameters: `115200 8N1`, без flow control. Використовуйте лише
-3.3-вольтовий USB-UART adapter; 5 В можуть пошкодити STM32.
+USART2 працює лише на передачу: `115200 8N1`, без flow control. `TXD`
+адаптера та `PA3` не підключаються. Використовуйте лише 3.3-вольтовий
+USB-UART adapter; 5 В можуть пошкодити STM32.
 
 ## Що показує приклад
 

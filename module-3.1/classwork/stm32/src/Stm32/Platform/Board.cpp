@@ -83,7 +83,7 @@ void uartInit()
     __HAL_RCC_USART2_CLK_ENABLE();
 
     GPIO_InitTypeDef gpio = {};
-    gpio.Pin = GPIO_PIN_2 | GPIO_PIN_3;
+    gpio.Pin = GPIO_PIN_2;
     gpio.Mode = GPIO_MODE_AF_PP;
     gpio.Pull = GPIO_PULLUP;
     gpio.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
@@ -95,7 +95,7 @@ void uartInit()
     uartHandle.Init.WordLength = UART_WORDLENGTH_8B;
     uartHandle.Init.StopBits = UART_STOPBITS_1;
     uartHandle.Init.Parity = UART_PARITY_NONE;
-    uartHandle.Init.Mode = UART_MODE_TX_RX;
+    uartHandle.Init.Mode = UART_MODE_TX;
     uartHandle.Init.HwFlowCtl = UART_HWCONTROL_NONE;
     uartHandle.Init.OverSampling = UART_OVERSAMPLING_16;
     if (HAL_UART_Init(&uartHandle) != HAL_OK) {
