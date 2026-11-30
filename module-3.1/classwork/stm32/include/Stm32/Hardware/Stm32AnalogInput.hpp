@@ -11,6 +11,8 @@ public:
         ADC_HandleTypeDef& adc,
         std::uint32_t referenceMillivolts);
 
+    bool start();
+    void onConversionComplete();
     bool read(std::uint16_t& raw) override;
     std::uint16_t maxCode() const override;
     std::uint32_t referenceMillivolts() const override;
@@ -20,4 +22,6 @@ private:
 
     ADC_HandleTypeDef& adc_;
     const std::uint32_t referenceMillivolts_;
+    volatile std::uint16_t latestRaw_ = 0;
+    volatile bool pending_ = false;
 };

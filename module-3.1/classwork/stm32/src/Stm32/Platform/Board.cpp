@@ -1,5 +1,6 @@
 #include "Platform/Board.hpp"
 
+#include "Stm32/Config.hpp"
 #include "stm32f4xx_hal.h"
 #include "usb_device.h"
 
@@ -7,6 +8,7 @@ extern "C" PCD_HandleTypeDef hpcd_USB_OTG_FS;
 
 namespace {
 ADC_HandleTypeDef adcHandle;
+TIM_HandleTypeDef sampleTimerHandle;
 UART_HandleTypeDef uartHandle;
 
 void systemClockInit()
@@ -51,14 +53,21 @@ void adcInit()
     gpio.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(GPIOA, &gpio);
 
+    gpio.Pin = GPIO_PIN_1;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOA, &gpio);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
+
     adcHandle.Instance = ADC1;
     adcHandle.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
     adcHandle.Init.Resolution = ADC_RESOLUTION_12B;
     adcHandle.Init.ScanConvMode = DISABLE;
     adcHandle.Init.ContinuousConvMode = DISABLE;
     adcHandle.Init.DiscontinuousConvMode = DISABLE;
-    adcHandle.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
-    adcHandle.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+    adcHandle.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
+    adcHandle.Init.ExternalTrigConv = ADC_EXTERNALTRIGCONV_T2_TRGO;
     adcHandle.Init.DataAlign = ADC_DATAALIGN_RIGHT;
     adcHandle.Init.NbrOfConversion = 1;
     adcHandle.Init.DMAContinuousRequests = DISABLE;
@@ -70,11 +79,46 @@ void adcInit()
     ADC_ChannelConfTypeDef channel = {};
     channel.Channel = ADC_CHANNEL_0;
     channel.Rank = 1;
-    channel.SamplingTime = ADC_SAMPLETIME_84CYCLES;
+    channel.SamplingTime = ADC_SAMPLETIME_480CYCLES;
     channel.Offset = 0;
     if (HAL_ADC_ConfigChannel(&adcHandle, &channel) != HAL_OK) {
         Error_Handler();
     }
+
+    HAL_NVIC_SetPriority(ADC_IRQn, 2, 0);
+    HAL_NVIC_EnableIRQ(ADC_IRQn);
+}
+
+void sampleTimerInit()
+{
+    __HAL_RCC_TIM2_CLK_ENABLE();
+
+    const auto timerClockHz = HAL_RCC_GetPCLK1Freq() * 2U;
+    constexpr std::uint32_t CounterFrequencyHz = 10'000;
+
+    sampleTimerHandle.Instance = TIM2;
+    sampleTimerHandle.Init.Prescaler =
+        timerClockHz / CounterFrequencyHz - 1U;
+    sampleTimerHandle.Init.CounterMode = TIM_COUNTERMODE_UP;
+    sampleTimerHandle.Init.Period =
+        CounterFrequencyHz / Config::SampleFrequencyHz - 1U;
+    sampleTimerHandle.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+    sampleTimerHandle.Init.AutoReloadPreload =
+        TIM_AUTORELOAD_PRELOAD_DISABLE;
+    if (HAL_TIM_Base_Init(&sampleTimerHandle) != HAL_OK) {
+        Error_Handler();
+    }
+
+    TIM_MasterConfigTypeDef master = {};
+    master.MasterOutputTrigger = TIM_TRGO_UPDATE;
+    master.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+    if (HAL_TIMEx_MasterConfigSynchronization(
+            &sampleTimerHandle,
+            &master) != HAL_OK) {
+        Error_Handler();
+    }
+
+    __HAL_TIM_CLEAR_FLAG(&sampleTimerHandle, TIM_FLAG_UPDATE);
 }
 
 void uartInit()
@@ -109,8 +153,16 @@ void Board::init()
     HAL_Init();
     systemClockInit();
     adcInit();
+    sampleTimerInit();
     uartInit();
     MX_USB_DEVICE_Init();
+}
+
+bool Board::startSampling()
+{
+    __HAL_TIM_SET_COUNTER(&sampleTimerHandle, 0);
+    __HAL_TIM_CLEAR_FLAG(&sampleTimerHandle, TIM_FLAG_UPDATE);
+    return HAL_TIM_Base_Start(&sampleTimerHandle) == HAL_OK;
 }
 
 ADC_HandleTypeDef& Board::adc()
@@ -131,6 +183,11 @@ extern "C" void SysTick_Handler()
 extern "C" void OTG_FS_IRQHandler()
 {
     HAL_PCD_IRQHandler(&hpcd_USB_OTG_FS);
+}
+
+extern "C" void ADC_IRQHandler()
+{
+    HAL_ADC_IRQHandler(&adcHandle);
 }
 
 extern "C" void Error_Handler()

@@ -10,17 +10,30 @@ Stm32AnalogInput::Stm32AnalogInput(
 
 bool Stm32AnalogInput::read(std::uint16_t& raw)
 {
-    if (HAL_ADC_Start(&adc_) != HAL_OK) {
+    const auto interruptState = __get_PRIMASK();
+    __disable_irq();
+
+    if (!pending_) {
+        __set_PRIMASK(interruptState);
         return false;
     }
 
-    if (HAL_ADC_PollForConversion(&adc_, 10) != HAL_OK) {
-        HAL_ADC_Stop(&adc_);
-        return false;
-    }
+    raw = latestRaw_;
+    pending_ = false;
+    __set_PRIMASK(interruptState);
+    return true;
+}
 
-    raw = static_cast<std::uint16_t>(HAL_ADC_GetValue(&adc_));
-    return HAL_ADC_Stop(&adc_) == HAL_OK;
+bool Stm32AnalogInput::start()
+{
+    pending_ = false;
+    return HAL_ADC_Start_IT(&adc_) == HAL_OK;
+}
+
+void Stm32AnalogInput::onConversionComplete()
+{
+    latestRaw_ = static_cast<std::uint16_t>(HAL_ADC_GetValue(&adc_));
+    pending_ = true;
 }
 
 std::uint16_t Stm32AnalogInput::maxCode() const

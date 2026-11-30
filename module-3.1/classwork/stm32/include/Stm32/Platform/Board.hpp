@@ -4,6 +4,7 @@
 
 namespace Board {
 void init();
+bool startSampling();
 ADC_HandleTypeDef& adc();
 UART_HandleTypeDef& uart();
 }

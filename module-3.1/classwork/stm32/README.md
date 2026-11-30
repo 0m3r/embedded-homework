@@ -20,6 +20,12 @@ GND
 За такого підключення більше світла зменшує опір LDR і підвищує напругу
 на `PA0`. Не подавайте на analog input напругу нижче GND або вище 3.3 В.
 
+LED:
+
+```text
+PA1 ── 220 Ω ──|>|── GND
+```
+
 UART adapter:
 
 ```text
@@ -34,8 +40,10 @@ USB-UART adapter; 5 В можуть пошкодити STM32.
 ## Що показує приклад
 
 - ADC resolution: 12 біт, коди `0..4095`;
-- sampling period: 10 мс, тобто 100 samples/s;
+- TIM2 hardware trigger: 50 samples/s;
+- ADC conversion-complete interrupt;
 - moving average: 16 останніх вимірювань;
+- LED на `PA1` із гістерезисом `2100/2700`;
 - report period: 500 мс;
 - raw code, average, напруга, відносна освітленість і двійковий код;
 - однаковий output через USB CDC та USART2;
@@ -44,9 +52,9 @@ USB-UART adapter; 5 В можуть пошкодити STM32.
 Приклад USB CDC output:
 
 ```text
- RAW | AVG16 |   mV | LIGHT | 12-bit binary
------+-------+------+-------+--------------
-2731 |  2724 | 2195 |  66 % | 101010101011
+ RAW | AVG16 |   mV | LIGHT | LED | 12-bit binary
+-----+-------+------+-------+-----+--------------
+2731 |  2724 | 2195 |  66 % | OFF | 101010101011
 ```
 
 `LIGHT` — відносне значення `0..100%` для цієї схеми, а не фізична
@@ -79,16 +87,23 @@ VDDA мультиметром і змініть `ReferenceMillivolts`.
 ## Архітектура
 
 ```text
-PA0
-  -> Stm32AnalogInput
+TIM2 update, 50 Hz
+  -> ADC1 external trigger, PA0
+  -> ADC interrupt
+  -> Stm32AnalogInput (latest sample only)
   -> IAnalogInput
   -> AnalogReader
   -> MovingAverage<16>
   -> Application
+       -> hysteresis
+       -> LED PA1
   -> DebugLogger
        -> USB CDC
        -> USART2
 ```
+
+ADC ISR лише зберігає sample і позначає його доступним. Усереднення,
+гістерезис, GPIO та логування виконуються в main context.
 
 `Core/Analog` не залежить від STM32 HAL:
 
@@ -104,7 +119,7 @@ STM32-specific конфігурація ADC, GPIO та clock залишаєть�
 ```bash
 pio run -e stm32f411
 pio run -e stm32f411 -t upload
-pio device monitor -b 115200
+pio device monitor -p /dev/ttyUSB0 -b 115200
 ```
 
 Прошивання використовує ST-Link. Логи одночасно передаються через USB CDC
