@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "Core/Analog/AnalogReader.cpp"
+        "Core/Sensor/Ldr.cpp"
+        "EspIdf/AdcOneshot.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Led.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        esp_adc
+        esp_driver_gpio
+)
