@@ -2,9 +2,10 @@ idf_component_register(
     SRCS
         "Core/Analog/AnalogReader.cpp"
         "Core/Sensor/Ldr.cpp"
-        "EspIdf/AdcOneshot.cpp"
+        "EspIdf/Hardware/AdcOneshot.cpp"
         "EspIdf/Application.cpp"
-        "EspIdf/Led.cpp"
+        "EspIdf/Hardware/Led.cpp"
+        "EspIdf/Hardware/Logger.cpp"
         "EspIdf/main.cpp"
     INCLUDE_DIRS
         "../include"

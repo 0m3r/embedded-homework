@@ -1,4 +1,4 @@
-#include "EspIdf/AdcOneshot.hpp"
+#include "EspIdf/Hardware/AdcOneshot.hpp"
 
 AdcOneshot::AdcOneshot(
     adc_channel_t channel,

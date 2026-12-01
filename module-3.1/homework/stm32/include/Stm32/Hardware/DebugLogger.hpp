@@ -2,14 +2,14 @@
 
 #include <cstdint>
 
+#include "Core/Logging/ILogger.hpp"
 #include "stm32f4xx_hal.h"
 
-class DebugLogger {
+class DebugLogger final : public ILogger {
 public:
-    explicit DebugLogger(UART_HandleTypeDef& uart);
-
-    void log(const char* message) const;
-    void update() const;
+    bool init();
+    void log(const char* message) override;
+    void update();
 
 private:
     static constexpr std::uint32_t QueueCapacity = 32;
@@ -20,5 +20,5 @@ private:
     mutable std::uint32_t tail_ = 0;
     mutable std::uint32_t count_ = 0;
     mutable bool transmitting_ = false;
-    UART_HandleTypeDef& uart_;
+    UART_HandleTypeDef uart_{};
 };

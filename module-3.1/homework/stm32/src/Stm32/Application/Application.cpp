@@ -21,8 +21,12 @@ void formatBinary12(std::uint16_t value, char (&text)[13])
 
 void Application::init()
 {
-    led_.off();
-    if (!analogInput_.start() || !Board::startSampling()) {
+    if (!led_.init() ||
+        !logger_.init() ||
+        !analogInput_.init() ||
+        !samplingTimer_.init(Config::SampleFrequencyHz) ||
+        !analogInput_.start() ||
+        !samplingTimer_.start()) {
         Error_Handler();
     }
 
@@ -50,13 +54,6 @@ void Application::update()
     }
 
     logger_.update();
-}
-
-void Application::onAdcConversionComplete(ADC_HandleTypeDef* adc)
-{
-    if (adc == &Board::adc()) {
-        analogInput_.onConversionComplete();
-    }
 }
 
 void Application::report()
@@ -93,14 +90,4 @@ extern "C" void appInit()
 extern "C" void appUpdate()
 {
     application.update();
-}
-
-extern "C" void appAdcConversionComplete(ADC_HandleTypeDef* adc)
-{
-    application.onAdcConversionComplete(adc);
-}
-
-extern "C" void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* adc)
-{
-    appAdcConversionComplete(adc);
 }

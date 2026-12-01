@@ -9,6 +9,11 @@
 - [ESP32-S3: ADC1 oneshot, SMA та гістерезис](homework/esp32-idf)
 - [ESP32-S3 Arduino: analogRead, SMA та гістерезис](homework/esp32-arduino)
 
+Hardware logs показали чітко розділені ESP32-S3 діапазони: відкритий LDR
+дає `SMA16 ≈ 3614`, повністю закритий — `≈2228`. Тому для ESP32-S3
+використано калібровану гістерезисну пару `2700/3100`; STM32 зберігає
+власні пороги `2100/2700`.
+
 ## Classwork
 
 - [STM32F411 + фоторезистор](classwork/stm32)

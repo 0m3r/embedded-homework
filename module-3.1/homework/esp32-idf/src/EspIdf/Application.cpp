@@ -1,11 +1,25 @@
 #include "EspIdf/Application.hpp"
 
-#include "esp_log.h"
+#include <cstdio>
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 namespace {
-constexpr const char* Tag = "LDR";
+void formatBinary12(std::uint16_t value, char (&text)[13])
+{
+    for (std::uint32_t bit = 0; bit < 12; ++bit) {
+        const auto mask = 1U << (11U - bit);
+        text[bit] = (value & mask) != 0U ? '1' : '0';
+    }
+    text[12] = '\0';
+}
+
+void printHeader(ILogger& logger)
+{
+    logger.log(" RAW | AVG16 |   mV | LIGHT | LED | 12-bit binary");
+    logger.log("-----+-------+------+-------+-----+--------------");
+}
 }
 
 esp_err_t Application::init()
@@ -15,18 +29,22 @@ esp_err_t Application::init()
         return result;
     }
 
-    result = adc_.init();
+    result = analogInput_.init();
     if (result != ESP_OK) {
         return result;
     }
 
-    ESP_LOGI(
-        Tag,
+    char message[96] = {};
+    std::snprintf(
+        message,
+        sizeof(message),
         "ADC1 GPIO%d, SMA16, thresholds %u/%u, LED GPIO%d",
         Config::LdrPin,
         Config::DarkThreshold,
         Config::LightThreshold,
         Config::LedPin);
+    logger_.log(message);
+    printHeader(logger_);
     return ESP_OK;
 }
 
@@ -46,7 +64,7 @@ esp_err_t Application::init()
                 report(reading);
             }
         } else {
-            ESP_LOGE(Tag, "ADC read failed");
+            logger_.log("ERROR: ADC read failed");
         }
 
         xTaskDelayUntil(&lastWake, samplePeriod);
@@ -61,15 +79,25 @@ void Application::apply(const LdrReading& reading)
     hasReading_ = true;
 }
 
-void Application::report(const LdrReading& reading) const
+void Application::report(const LdrReading& reading)
 {
-    ESP_LOGI(
-        Tag,
-        "RAW=%4u SMA=%4u MV=%4lu LIGHT=%3lu%% STATE=%s LED=%s",
+    if (row_ != 0 && row_ % 20U == 0) {
+        printHeader(logger_);
+    }
+
+    char binary[13] = {};
+    char message[96] = {};
+    formatBinary12(reading.analog.raw, binary);
+    std::snprintf(
+        message,
+        sizeof(message),
+        "%4u | %5u | %4lu | %3lu %% | %3s | %s",
         reading.analog.raw,
         reading.analog.averageRaw,
         static_cast<unsigned long>(reading.analog.millivolts),
         static_cast<unsigned long>(reading.lightPercent),
-        reading.dark ? "DARK" : "LIGHT",
-        led_.isOn() ? "ON" : "OFF");
+        led_.isOn() ? "ON" : "OFF",
+        binary);
+    logger_.log(message);
+    ++row_;
 }

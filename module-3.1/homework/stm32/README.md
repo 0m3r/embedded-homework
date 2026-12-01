@@ -53,6 +53,10 @@ USB-UART adapter; 5 В можуть пошкодити STM32.
 - однаковий output через USB CDC та USART2;
 - неблокуючий superloop без `delay()`.
 
+`Core` містить незалежні від HAL абстракції `IAnalogInput`, `ILed` та
+`ILogger`. `AnalogInput`, `Led` і `DebugLogger` реалізують їх через
+STM32Cube HAL, USB CDC та USART2.
+
 Приклад USB CDC output:
 
 ```text
@@ -94,7 +98,7 @@ VDDA мультиметром і змініть `ReferenceMillivolts`.
 TIM2 update, 50 Hz
   -> ADC1 external trigger, PA0
   -> ADC interrupt
-  -> Stm32AnalogInput (latest sample only)
+  -> AnalogInput (latest sample only)
   -> IAnalogInput
   -> AnalogReader
   -> MovingAverage<16>
@@ -119,8 +123,9 @@ ADC ISR лише зберігає sample і позначає його досту
 - `AnalogReader` — читання, усереднення і raw-to-millivolts conversion.
 - `Ldr` — орієнтація подільника, relative light і гістерезис.
 
-STM32-specific конфігурація ADC, GPIO та clock залишається у
-`Stm32/Platform` і `Stm32/Hardware`.
+`Board` налаштовує HAL і system clock. Кожен adapter у `Stm32/Hardware`
+сам ініціалізує свій peripheral: `AnalogInput` — PA0/ADC1/IRQ,
+`SamplingTimer` — TIM2 TRGO, `Led` — PA1, `DebugLogger` — USART2/USB CDC.
 
 ## Збірка
 

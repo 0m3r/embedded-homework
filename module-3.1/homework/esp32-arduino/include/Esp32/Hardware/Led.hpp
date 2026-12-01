@@ -2,13 +2,15 @@
 
 #include <cstdint>
 
-class Led {
+#include "Core/Hardware/ILed.hpp"
+
+class Led final : public ILed {
 public:
     explicit Led(std::uint8_t pin);
 
     void init();
-    void set(bool on);
-    bool isOn() const;
+    void set(bool on) override;
+    bool isOn() const override;
 
 private:
     const std::uint8_t pin_;

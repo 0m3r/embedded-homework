@@ -10,6 +10,24 @@ Led::Led(
 {
 }
 
+bool Led::init()
+{
+    if (port_ != GPIOA) {
+        return false;
+    }
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {};
+    gpio.Pin = pin_;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(port_, &gpio);
+    off();
+    return true;
+}
+
 void Led::off()
 {
     set(false);

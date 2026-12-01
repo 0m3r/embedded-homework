@@ -1,4 +1,4 @@
-#include "Esp32/AnalogInput.hpp"
+#include "Esp32/Hardware/AnalogInput.hpp"
 
 #include <Arduino.h>
 

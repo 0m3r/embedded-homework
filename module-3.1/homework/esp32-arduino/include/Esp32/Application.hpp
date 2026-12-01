@@ -4,9 +4,10 @@
 
 #include "Core/Analog/AnalogReader.hpp"
 #include "Core/Sensor/Ldr.hpp"
-#include "Esp32/AnalogInput.hpp"
+#include "Esp32/Hardware/AnalogInput.hpp"
 #include "Esp32/Config.hpp"
-#include "Esp32/Led.hpp"
+#include "Esp32/Hardware/Led.hpp"
+#include "Esp32/Hardware/Logger.hpp"
 
 class Application {
 public:
@@ -15,20 +16,21 @@ public:
 
 private:
     void apply(const LdrReading& reading);
-    void report(const LdrReading& reading) const;
+    void report(const LdrReading& reading);
 
-    AnalogInput input_{
+    AnalogInput analogInput_{
         Config::LdrPin,
         Config::ReferenceMillivolts};
-    AnalogReader reader_{input_};
+    AnalogReader reader_{analogInput_};
     Ldr ldr_{
         reader_,
         Config::DarkThreshold,
         Config::LightThreshold,
         LdrDividerOrientation::BrighterIsHigher};
     Led led_{Config::LedPin};
+    Logger logger_{};
     std::uint32_t lastSampleMs_ = 0;
     std::uint32_t lastReportMs_ = 0;
     bool hasReading_ = false;
-    LdrReading latest_{};
+    std::uint32_t row_ = 0;
 };
