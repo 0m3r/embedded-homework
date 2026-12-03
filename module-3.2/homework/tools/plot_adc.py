@@ -16,7 +16,12 @@ def parse_log(path):
         if len(values) == 4:
             raw, manual, calibrated, error = map(float, values)
             average = raw
-        elif len(values) >= 5:
+        elif len(values) == 5:
+            raw, average, manual, calibrated, error = map(float, values[:5])
+        elif len(values) == 6:
+            raw, manual, calibrated, error = map(float, values[:4])
+            average = raw
+        elif len(values) >= 7:
             raw, average, manual, calibrated, error = map(float, values[:5])
         else:
             continue
