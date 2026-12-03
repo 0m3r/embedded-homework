@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "EspIdf/Hardware/AdcOneshot.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        esp_adc
+)
