@@ -6,34 +6,17 @@
 
 class Motor {
 public:
-    explicit Motor(IPwmOutput& output)
-        : output_(output)
-    {
-    }
+    explicit Motor(IPwmOutput& output);
 
-    bool init()
-    {
-        return output_.init();
-    }
+    bool init();
 
     void setSpeed(
         std::uint16_t value,
-        std::uint16_t maxValue)
-    {
-        output_.setDuty(value, maxValue);
-        running_ = value != 0 && maxValue != 0;
-    }
+        std::uint16_t maxValue);
 
-    void stop()
-    {
-        output_.setDuty(0, 1);
-        running_ = false;
-    }
+    void stop();
 
-    bool isRunning() const
-    {
-        return running_;
-    }
+    bool isRunning() const;
 
 private:
     IPwmOutput& output_;

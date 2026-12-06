@@ -7,34 +7,17 @@
 
 class PwmLed final : public ILed {
 public:
-    explicit PwmLed(IPwmOutput& output)
-        : output_(output)
-    {
-    }
+    explicit PwmLed(IPwmOutput& output);
 
-    bool init()
-    {
-        return output_.init();
-    }
+    bool init();
 
     void setBrightness(
         std::uint16_t value,
-        std::uint16_t maxValue)
-    {
-        output_.setDuty(value, maxValue);
-        on_ = value != 0 && maxValue != 0;
-    }
+        std::uint16_t maxValue);
 
-    void set(bool on) override
-    {
-        output_.setDuty(on ? 1U : 0U, 1U);
-        on_ = on;
-    }
+    void set(bool on) override;
 
-    bool isOn() const override
-    {
-        return on_;
-    }
+    bool isOn() const override;
 
 private:
     IPwmOutput& output_;

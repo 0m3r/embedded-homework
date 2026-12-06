@@ -1,0 +1,15 @@
+idf_component_register(
+    SRCS
+        "Core/Hardware/Motor.cpp"
+        "Core/Hardware/PwmLed.cpp"
+        "EspIdf/Hardware/AnalogInput.cpp"
+        "EspIdf/Hardware/LedcPwm.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        driver
+        esp_adc
+)
