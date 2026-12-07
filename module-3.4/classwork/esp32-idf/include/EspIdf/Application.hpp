@@ -3,7 +3,7 @@
 #include "Core/Audio/Buzzer.hpp"
 #include "Core/Audio/Melody.hpp"
 #include "EspIdf/Config.hpp"
-#include "EspIdf/Hardware/LedcTone.hpp"
+#include "EspIdf/Hardware/PwmWaveformTone.hpp"
 #include "EspIdf/Hardware/Logger.hpp"
 #include "esp_err.h"
 #include "esp_timer.h"
@@ -16,7 +16,7 @@ private:
     static void onTick(void* context);
     void update();
 
-    LedcTone toneOutput_{Config::BuzzerTone};
+    PwmWaveformTone toneOutput_{Config::BuzzerTone};
     Buzzer buzzer_{toneOutput_};
     Melody melody_{
         buzzer_,
@@ -26,4 +26,6 @@ private:
         Config::MelodyRepeatDelayMs};
     Logger logger_{"TONE"};
     esp_timer_handle_t tickTimer_ = nullptr;
+    std::uint32_t modeStartedMs_ = 0;
+    bool sineMode_ = false;
 };
