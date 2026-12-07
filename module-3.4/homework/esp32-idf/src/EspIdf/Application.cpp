@@ -27,7 +27,7 @@ esp_err_t Application::init()
     }
 
     logger_.log("ESP32-S3 ESP-IDF tone generator: GPIO15");
-    logger_.log("Playing Imperial March excerpt");
+    logger_.log("Playing Cantina Band excerpt");
     return ESP_OK;
 }
 

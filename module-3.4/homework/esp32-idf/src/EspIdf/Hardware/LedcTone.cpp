@@ -39,7 +39,7 @@ void LedcTone::setFrequency(std::uint32_t frequencyHz)
     if (ledc_set_freq(
             LEDC_LOW_SPEED_MODE,
             config_.timer,
-            frequencyHz) == 0) {
+            frequencyHz) != ESP_OK) {
         stop();
         return;
     }

@@ -7,8 +7,12 @@
 - [`esp32-idf`](esp32-idf) — ESP32-S3 з ESP-IDF.
 
 Обрано **завдання 2**: реалізувати синтезатор на дві, три або більше
-нот для відтворення простої мелодії. Усі варіанти програють короткий
-фрагмент Imperial March.
+нот для відтворення простої мелодії. Для демонстрації повторного
+використання Core кожна платформа має власний фрагмент:
+
+- STM32 — Imperial March;
+- ESP32 Arduino — Star Wars Main Theme;
+- ESP32 ESP-IDF — Cantina Band.
 
 STM32F411 та ESP32-S3 не мають вбудованого DAC. Звук генерується
 апаратним PWM зі змінною частотою та duty cycle близько `50%`.
@@ -92,6 +96,7 @@ Note → Gap → Next note → ... → Repeat delay → First note
 | Time source | `HAL_GetTick()` | `millis()` | `esp_timer_get_time()` |
 | Scheduler | main superloop | Arduino `loop()` | periodic `esp_timer` |
 | Tick | SysTick, 1 ms | fixed 50 ms | fixed 50 ms |
+| Melody | Imperial March | Main Theme | Cantina Band |
 | Blocking delay | немає | немає | немає |
 | Custom FreeRTOS task | немає | немає | немає |
 

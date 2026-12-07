@@ -18,8 +18,8 @@ private:
     Buzzer buzzer_{toneOutput_};
     Melody melody_{
         buzzer_,
-        Config::ImperialMarch,
-        Config::ImperialMarchNoteCount,
+        Config::StarWarsMainTheme,
+        Config::StarWarsMainThemeNoteCount,
         Config::NoteGapMs,
         Config::MelodyRepeatDelayMs};
     Logger logger_{};

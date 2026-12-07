@@ -19,26 +19,23 @@ inline const LedcToneConfig BuzzerTone{
     LEDC_TIMER_10_BIT,
     1'000};
 
-constexpr Note ImperialMarch[] = {
-    {440, 500},
-    {440, 500},
-    {440, 500},
-    {349, 350},
-    {523, 150},
-    {440, 500},
-    {349, 350},
-    {523, 150},
-    {440, 900},
-    {659, 500},
-    {659, 500},
-    {659, 500},
-    {698, 350},
-    {523, 150},
-    {415, 500},
-    {349, 350},
-    {523, 150},
-    {440, 900}};
+constexpr Note CantinaBand[] = {
+    {494, 180},
+    {659, 180},
+    {494, 180},
+    {659, 180},
+    {494, 180},
+    {659, 180},
+    {494, 360},
+    {466, 180},
+    {494, 180},
+    {440, 180},
+    {415, 180},
+    {440, 180},
+    {392, 180},
+    {370, 180},
+    {392, 360}};
 
-constexpr std::size_t ImperialMarchNoteCount =
-    sizeof(ImperialMarch) / sizeof(ImperialMarch[0]);
+constexpr std::size_t CantinaBandNoteCount =
+    sizeof(CantinaBand) / sizeof(CantinaBand[0]);
 }

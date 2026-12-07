@@ -11,7 +11,7 @@ void Application::init()
     }
 
     logger_.log("ESP32-S3 Arduino tone generator: GPIO15");
-    logger_.log("Playing Imperial March excerpt");
+    logger_.log("Playing Star Wars Main Theme excerpt");
     lastTickMs_ = millis();
     melody_.start(lastTickMs_);
     initialized_ = true;

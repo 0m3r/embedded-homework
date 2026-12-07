@@ -20,8 +20,8 @@ private:
     Buzzer buzzer_{toneOutput_};
     Melody melody_{
         buzzer_,
-        Config::ImperialMarch,
-        Config::ImperialMarchNoteCount,
+        Config::CantinaBand,
+        Config::CantinaBandNoteCount,
         Config::NoteGapMs,
         Config::MelodyRepeatDelayMs};
     Logger logger_{"TONE"};

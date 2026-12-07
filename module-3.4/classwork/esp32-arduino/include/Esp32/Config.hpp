@@ -18,26 +18,23 @@ inline const LedcToneConfig BuzzerTone{
     10,
     1'000};
 
-constexpr Note ImperialMarch[] = {
-    {440, 500},
-    {440, 500},
-    {440, 500},
-    {349, 350},
-    {523, 150},
-    {440, 500},
-    {349, 350},
-    {523, 150},
-    {440, 900},
-    {659, 500},
-    {659, 500},
-    {659, 500},
-    {698, 350},
-    {523, 150},
-    {415, 500},
-    {349, 350},
-    {523, 150},
-    {440, 900}};
+constexpr Note StarWarsMainTheme[] = {
+    {466, 150},
+    {466, 150},
+    {466, 150},
+    {698, 700},
+    {1'047, 700},
+    {932, 150},
+    {880, 150},
+    {784, 150},
+    {1'397, 700},
+    {1'047, 350},
+    {932, 150},
+    {880, 150},
+    {784, 150},
+    {1'397, 700},
+    {1'047, 700}};
 
-constexpr std::size_t ImperialMarchNoteCount =
-    sizeof(ImperialMarch) / sizeof(ImperialMarch[0]);
+constexpr std::size_t StarWarsMainThemeNoteCount =
+    sizeof(StarWarsMainTheme) / sizeof(StarWarsMainTheme[0]);
 }
