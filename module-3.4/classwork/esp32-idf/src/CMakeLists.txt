@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "Core/Audio/Buzzer.cpp"
+        "Core/Audio/Melody.cpp"
+        "EspIdf/Hardware/LedcTone.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        driver
+        esp_timer
+)
