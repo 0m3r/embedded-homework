@@ -1,4 +1,6 @@
-# Модуль 3.2
+# Модуль 3.2 — Перетворення ADC у фізичні величини
+
+- [`THEORY.md`](THEORY.md) — calibration, attenuation і похибки.
 
 ## Homework
 

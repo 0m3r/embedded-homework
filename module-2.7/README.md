@@ -3,6 +3,8 @@
 FSM світлофора за послідовністю сигналів ПДР України. Реалізація без
 `delay()`: кожен стан запускає one-shot таймер платформи.
 
+- [`THEORY.md`](THEORY.md) — архітектура мініпроєкту.
+
 ## Classwork
 
 - [STM32F411: event-driven architecture](classwork/stm32)

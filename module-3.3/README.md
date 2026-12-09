@@ -1,5 +1,7 @@
 # Модуль 3.3 — PWM
 
+- [`THEORY.md`](THEORY.md) — frequency, resolution і power stage.
+
 ## Classwork
 
 - [`stm32`](classwork/stm32) — керування яскравістю LED потенціометром:

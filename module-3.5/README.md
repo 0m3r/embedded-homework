@@ -6,4 +6,5 @@
 ## Матеріали
 
 - [`classwork`](classwork) — конспект і план практичної роботи;
+- [`classwork/THEORY.md`](classwork/THEORY.md) — теорія сервоприводів;
 - homework буде додано окремо після отримання умови.
