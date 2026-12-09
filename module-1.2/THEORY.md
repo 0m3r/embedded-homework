@@ -377,10 +377,21 @@ PWM не робить небезпечний струм безпечним.
 
 ## 16. Відео
 
-- [How Much Current Does It Take to Burn Out an LED?](https://www.youtube.com/watch?v=OEkw3F7RZ3w)
-- [Як розрахувати резистор для LED](https://www.youtube.com/watch?v=Q2i6rvkCVKM)
-- [Зменшення струму LED](https://www.youtube.com/watch?v=w9NQyhpKA2g)
-- [Електроніка: LED і розрахунок резистора](https://www.youtube.com/watch?v=xGifaK0BZfo)
+### How Much Current Does It Take to Burn Out an LED?
+
+[![LED overcurrent experiment](https://img.youtube.com/vi/OEkw3F7RZ3w/hqdefault.jpg)](https://www.youtube.com/watch?v=OEkw3F7RZ3w)
+
+### Як розрахувати резистор для LED
+
+[![Розрахунок резистора](https://img.youtube.com/vi/Q2i6rvkCVKM/hqdefault.jpg)](https://www.youtube.com/watch?v=Q2i6rvkCVKM)
+
+### Як зменшити струм LED
+
+[![Зменшення струму LED](https://img.youtube.com/vi/w9NQyhpKA2g/hqdefault.jpg)](https://www.youtube.com/watch?v=w9NQyhpKA2g)
+
+### Електроніка: LED і розрахунок резистора
+
+[![LED і розрахунок резистора](https://img.youtube.com/vi/xGifaK0BZfo/hqdefault.jpg)](https://www.youtube.com/watch?v=xGifaK0BZfo)
 
 ## 17. Калькулятори та симуляція
 

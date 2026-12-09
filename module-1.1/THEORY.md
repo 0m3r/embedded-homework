@@ -423,9 +423,17 @@ A  → послідовно
 
 ## 16. Відео
 
-- [Мультиметр: повна інструкція](https://www.youtube.com/watch?v=n54SHip59v0)
-- [Принцип роботи макетної плати](https://www.youtube.com/watch?v=aBO4wDQxjtU)
-- [Як виміряти силу струму](https://www.youtube.com/watch?v=4DrZjoeiPtU)
+### Мультиметр: повна інструкція
+
+[![Мультиметр: повна інструкція](https://img.youtube.com/vi/n54SHip59v0/hqdefault.jpg)](https://www.youtube.com/watch?v=n54SHip59v0)
+
+### Принцип роботи макетної плати
+
+[![Принцип роботи макетної плати](https://img.youtube.com/vi/aBO4wDQxjtU/hqdefault.jpg)](https://www.youtube.com/watch?v=aBO4wDQxjtU)
+
+### Як виміряти силу струму
+
+[![Як виміряти силу струму](https://img.youtube.com/vi/4DrZjoeiPtU/hqdefault.jpg)](https://www.youtube.com/watch?v=4DrZjoeiPtU)
 
 ## 17. Додаткові матеріали
 
