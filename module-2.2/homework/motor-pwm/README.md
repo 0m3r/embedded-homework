@@ -27,6 +27,6 @@ GPIO4 передає UART-патерни `0x00`, `0x0F`, `0x55`, `0xFF` для L
 ### Збірка
 
 ```bash
-cd lesson-10/homework/motor-pwm
+cd module-2.2/homework/motor-pwm
 pio run
 ```

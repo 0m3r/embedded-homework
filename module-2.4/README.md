@@ -1,4 +1,6 @@
-# Урок 12 — Модуль 2.4: Hardware Interrupts
+# Модуль 2.4 — Hardware Interrupts
+
+- [`THEORY.md`](THEORY.md) — переривання, ISR і безпечний обмін подіями;
 
 ## Класна робота
 

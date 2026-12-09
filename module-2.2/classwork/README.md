@@ -96,7 +96,7 @@ GPIO 2, резистори бази 1 кОм/10 кОм та зелений LED �
 
 1. Встанови розширення **Wokwi Simulator** у VS Code.
 2. Збери прошивку командою `pio run`.
-3. Відкрий `lesson-10` у VS Code та запусти команду **Wokwi: Start Simulator**.
+3. Відкрий `module-2.2` у VS Code та запусти команду **Wokwi: Start Simulator**.
 4. Натисни на фоторезистор і змінюй повзунок освітленості. Стан видно на LED
    та в Serial Monitor (`ADC`, `Motor`, `Pending`).
 

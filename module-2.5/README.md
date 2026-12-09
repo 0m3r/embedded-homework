@@ -1,5 +1,7 @@
 # Модуль 2.5 — Таймери
 
+- [`THEORY.md`](THEORY.md) — апаратні таймери та точне планування;
+
 ## Classwork
 
 - [STM32 hardware timer](classwork/stm32)

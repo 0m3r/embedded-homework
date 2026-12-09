@@ -48,7 +48,7 @@ debounce. `RelayStatistics` рахує цикли та середні значе
 ### Збірка
 
 ```bash
-cd lesson-10/homework/relay-timing
+cd module-2.2/homework/relay-timing
 pio run
 pio run --target upload
 pio device monitor
