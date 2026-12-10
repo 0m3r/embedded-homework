@@ -1,0 +1,18 @@
+idf_component_register(
+    SRCS
+        "Core/Control/ServoController.cpp"
+        "Core/Hardware/ContinuousServo.cpp"
+        "Core/Hardware/PositionalServo.cpp"
+        "Core/Hardware/Sg90.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Hardware/AnalogInput.cpp"
+        "EspIdf/Hardware/LedcPwm.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        driver
+        esp_adc
+        esp_timer
+)

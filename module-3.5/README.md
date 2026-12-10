@@ -7,4 +7,5 @@
 
 - [`classwork`](classwork) — конспект і план практичної роботи;
 - [`classwork/THEORY.md`](classwork/THEORY.md) — теорія сервоприводів;
-- homework буде додано окремо після отримання умови.
+- [`homework`](homework) — керування SG90 від потенціометра `1:1` для
+  STM32F411, ESP32-S3 Arduino та ESP-IDF.
