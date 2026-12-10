@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Core/Control/ServoController.hpp"
+#include "Application/ServoController.hpp"
 #include "Hardware/AnalogInput.hpp"
 #include "Hardware/DebugLogger.hpp"
 #include "Hardware/ServoTimer.hpp"

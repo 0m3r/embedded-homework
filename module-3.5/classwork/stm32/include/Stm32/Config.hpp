@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Core/Control/ServoController.hpp"
+#include "Application/ServoController.hpp"
 #include "Core/Hardware/ContinuousServo.hpp"
 #include "Core/Hardware/PositionalServo.hpp"
 #include "Core/Hardware/Sg90.hpp"

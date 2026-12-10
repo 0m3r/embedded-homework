@@ -24,7 +24,7 @@ SG90 живиться від зовнішнього стабілізованог
 ## Архітектура
 
 ```text
-ADC → Potentiometer<8> → ServoController
+ADC → Potentiometer<8> → Application/ServoController
     → IServo → Sg90 → PositionalServo
     → IPwmOutput → hardware PWM → SG90
 ```

@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-#include "Core/Control/ServoController.hpp"
+#include "Application/ServoController.hpp"
 #include "Core/Hardware/Sg90.hpp"
 #include "Core/Sensor/Potentiometer.hpp"
 #include "EspIdf/Config.hpp"

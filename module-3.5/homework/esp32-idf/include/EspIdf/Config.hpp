@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-#include "Core/Control/ServoController.hpp"
+#include "Application/ServoController.hpp"
 #include "Core/Hardware/Sg90.hpp"
 #include "EspIdf/Hardware/LedcPwm.hpp"
 #include "driver/gpio.h"

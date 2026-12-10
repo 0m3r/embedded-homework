@@ -29,7 +29,7 @@
 - `Core/Sensor/Potentiometer` — перевикористаний компонент потенціометра,
   скорочений до потрібних тут `raw` і `averageRaw`;
 - `Core/Logging` — перевикористаний `ILogger`;
-- `Core/Control` — зв’язування потенціометра з кутом;
+- `Application/ServoController` — зв’язування потенціометра з servo;
 - `Core/Hardware/IPwmOutput` — перевикористаний PWM-інтерфейс;
 - `Core/Hardware/IServo` — абстрактний servo-контракт;
 - `Core/Hardware/PositionalServo` — позиція `0…180°`, deadband у градусах;

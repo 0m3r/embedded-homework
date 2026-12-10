@@ -1,6 +1,6 @@
 idf_component_register(
     SRCS
-        "Core/Control/ServoController.cpp"
+        "Application/ServoController.cpp"
         "Core/Hardware/ContinuousServo.cpp"
         "Core/Hardware/PositionalServo.cpp"
         "Core/Hardware/Sg90.cpp"

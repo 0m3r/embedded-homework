@@ -1,4 +1,4 @@
-#include "Core/Control/ServoController.hpp"
+#include "Application/ServoController.hpp"
 
 ServoController::ServoController(
     IAnalogInput& analogInput,
