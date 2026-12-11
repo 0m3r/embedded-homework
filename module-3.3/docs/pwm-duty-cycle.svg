@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">PWM із duty cycle 25, 50 і 75 відсотків</title>
+  <desc id="desc">Три цифрові сигнали однакової частоти з різною тривалістю стану HIGH.</desc>
+  <rect width="1000" height="430" rx="18" fill="#f8fafc"/>
+  <text x="500" y="42" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#0f172a">PWM: частота стала, duty cycle змінюється</text>
+
+  <g font-family="monospace" font-size="20" fill="#334155">
+    <text x="38" y="115">25%</text>
+    <text x="38" y="225">50%</text>
+    <text x="38" y="335">75%</text>
+  </g>
+
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="120" y1="70" x2="120" y2="390"/>
+    <line x1="320" y1="70" x2="320" y2="390"/>
+    <line x1="520" y1="70" x2="520" y2="390"/>
+    <line x1="720" y1="70" x2="720" y2="390"/>
+    <line x1="920" y1="70" x2="920" y2="390"/>
+  </g>
+
+  <g fill="none" stroke="#2563eb" stroke-width="7" stroke-linejoin="round">
+    <path d="M120 150 V90 H170 V150 H320 V90 H370 V150 H520 V90 H570 V150 H720 V90 H770 V150 H920"/>
+    <path d="M120 260 V200 H220 V260 H320 V200 H420 V260 H520 V200 H620 V260 H720 V200 H820 V260 H920"/>
+    <path d="M120 370 V310 H270 V370 H320 V310 H470 V370 H520 V310 H670 V370 H720 V310 H870 V370 H920"/>
+  </g>
+
+  <g stroke="#f97316" stroke-width="2" stroke-dasharray="8 7">
+    <line x1="120" y1="135" x2="920" y2="135"/>
+    <line x1="120" y1="230" x2="920" y2="230"/>
+    <line x1="120" y1="325" x2="920" y2="325"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="15" fill="#c2410c">
+    <text x="930" y="140">average</text>
+    <text x="930" y="235">average</text>
+    <text x="930" y="330">average</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="16" fill="#475569">
+    <text x="205" y="414">T</text>
+    <text x="405" y="414">T</text>
+    <text x="605" y="414">T</text>
+    <text x="805" y="414">T</text>
+  </g>
+</svg>

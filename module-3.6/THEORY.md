@@ -82,6 +82,8 @@ CW:  00 → 10 → 11 → 01 → 00
 CCW: 00 → 01 → 11 → 10 → 00
 ```
 
+![Квадратурні сигнали A/B і послідовність станів](docs/quadrature-signals.svg)
+
 Назви `CW` і `CCW` умовні: знак залежить від того, з якого боку
 дивитися на вал і як підключені канали `A` та `B`. Щоб змінити знак,
 можна поміняти `A/B` місцями або інвертувати результат у програмі.
@@ -453,7 +455,17 @@ low-pass filter, не втрачаючи потрібну bandwidth control loop
 | RPM | Revolutions per minute |
 | Homing | Пошук відомої механічної нульової позиції |
 
-## 13. Джерела
+## 13. Відео
+
+[![Енкодери, частина 1](https://img.youtube.com/vi/73GG6P8wxvc/hqdefault.jpg)](https://www.youtube.com/watch?v=73GG6P8wxvc)
+
+[![Енкодери, частина 2](https://img.youtube.com/vi/3SXpiAlK_QA/hqdefault.jpg)](https://www.youtube.com/watch?v=3SXpiAlK_QA)
+
+[![Принцип роботи інкрементального енкодера](https://img.youtube.com/vi/Xbfnxbjjm9s/hqdefault.jpg)](https://www.youtube.com/watch?v=Xbfnxbjjm9s)
+
+[![Rotary encoder з ESP32-S3](https://img.youtube.com/vi/77VYMpIAbq4/hqdefault.jpg)](https://www.youtube.com/watch?v=77VYMpIAbq4)
+
+## 14. Джерела
 
 - [ESP-IDF: Pulse Count Controller](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/pcnt.html)
 - [Build Electronic Circuits: Arduino Rotary Encoder](https://www.build-electronic-circuits.com/arduino-rotary-encoder/)

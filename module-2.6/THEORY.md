@@ -4,6 +4,8 @@ Contact bounce створює серію edges замість однієї по�
 залежить від кнопки й умов, тому фіксоване «типове» число перевіряють
 вимірюванням або datasheet.
 
+![Брязкіт контакту та стабільний стан після debounce](docs/debounce-waveform.svg)
+
 ## Підходи
 
 1. **RC + Schmitt trigger** — hardware filtering.

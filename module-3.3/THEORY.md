@@ -8,6 +8,8 @@ duty = tHIGH / period
 frequency = 1 / period
 ```
 
+![PWM із duty cycle 25%, 50% і 75%](docs/pwm-duty-cycle.svg)
+
 Це не справжня analog voltage: миттєвий signal залишається digital.
 RC filter може виділити average лише для відповідного load і bandwidth.
 

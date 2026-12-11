@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title desc">
+  <title id="title">Брязкіт контакту й debounce</title>
+  <desc id="desc">Raw GPIO кілька разів перемикається після натискання, а debounced state змінюється один раз після стабільного інтервалу.</desc>
+  <rect width="1000" height="390" rx="18" fill="#f8fafc"/>
+  <text x="500" y="42" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#0f172a">Contact bounce → один підтверджений edge</text>
+  <g font-family="monospace" font-size="20" fill="#334155">
+    <text x="35" y="140">raw GPIO</text>
+    <text x="35" y="285">debounced</text>
+  </g>
+  <g fill="none" stroke-width="7" stroke-linejoin="round">
+    <path d="M170 165 H330 V105 H355 V165 H380 V105 H410 V165 H438 V105 H465 V165 H495 V105 H930" stroke="#dc2626"/>
+    <path d="M170 310 H560 V250 H930" stroke="#16a34a"/>
+  </g>
+  <line x1="495" y1="80" x2="495" y2="330" stroke="#f97316" stroke-width="2" stroke-dasharray="8 7"/>
+  <line x1="560" y1="80" x2="560" y2="330" stroke="#2563eb" stroke-width="2" stroke-dasharray="8 7"/>
+  <path d="M500 205 H555" stroke="#64748b" stroke-width="2" marker-start="url(#left)" marker-end="url(#right)"/>
+  <g font-family="sans-serif" font-size="16" fill="#475569">
+    <text x="345" y="87">bounce</text>
+    <text x="527" y="226" text-anchor="middle">stable interval</text>
+    <text x="570" y="345">event accepted</text>
+  </g>
+  <defs>
+    <marker id="left" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7,0 L7,6 L0,3 z" fill="#64748b"/></marker>
+    <marker id="right" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#64748b"/></marker>
+  </defs>
+</svg>

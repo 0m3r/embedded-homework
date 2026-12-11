@@ -393,7 +393,7 @@ GPIO формує лише логічний сигнал і не признач�
 ### Зовнішнє джерело
 
 ```text
-ESP32 GPIO18 ─────────── Signal
+ESP32 GPIO16 ─────────── Signal
 External +5…6 V ─────── V+
 External GND ─────┬──── Servo GND
                   └──── ESP32 GND
@@ -554,7 +554,15 @@ I²C pins залежать від dev board і можуть бути призн�
 
 **BEC** — стабілізоване джерело живлення для RC-електроніки.
 
-## 16. Матеріали
+## 16. Відео
+
+[![Як працює сервопривід](https://img.youtube.com/vi/1WnGv-DPexc/hqdefault.jpg)](https://www.youtube.com/watch?v=1WnGv-DPexc)
+
+[![SG90 з Arduino](https://img.youtube.com/vi/bg-HJ54Cw64/hqdefault.jpg)](https://www.youtube.com/watch?v=bg-HJ54Cw64)
+
+[![Сервоприводи з ESP32 та Arduino](https://img.youtube.com/vi/fzpiadiS-ns/hqdefault.jpg)](https://www.youtube.com/watch?v=fzpiadiS-ns)
+
+## 17. Матеріали
 
 - [SG90 datasheet mirror](https://www.alldatasheet.com/datasheet-pdf/view/1572383/ETC/SG90.html)
 - [Servo PWM Guide, SFU](https://opencoursehub.cs.sfu.ca/bfraser/grav-cms/cmpt433/links/files/2022-student-howtos/ServoPWMGuide_SG90_9gMicroServo.pdf)

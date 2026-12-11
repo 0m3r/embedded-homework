@@ -21,6 +21,8 @@ ADC — аналого-цифровий перетворювач. Перетво
 2. **quantization** — округлення amplitude до одного з доступних кодів;
 3. **encoding** — представлення коду двійковим числом.
 
+![Sampling і квантування аналогового сигналу](docs/adc-quantization.svg)
+
 Для nominal 12-bit conversion:
 
 ```text
