@@ -8,5 +8,5 @@
 
 - [`THEORY.md`](THEORY.md) — типи енкодерів, квадратура, режими X1/X2/X4,
   state machine, debounce, PCNT, розрахунок RPM, схема сигналів і відео.
-
-Практичне завдання буде додано окремо після отримання умови.
+- [`classwork`](classwork) — STM32F411: EC11 у hardware encoder mode TIM4
+  керує положенням SG90 через TIM2 PWM.
