@@ -1,0 +1,21 @@
+idf_component_register(
+    SRCS
+        "Application/SafeController.cpp"
+        "Core/Audio/ToneSequence.cpp"
+        "Core/Hardware/PositionalServo.cpp"
+        "Core/Hardware/Sg90.cpp"
+        "Core/Input/DebouncedButton.cpp"
+        "Core/Sensor/IncrementalEncoder.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Hardware/ButtonInput.cpp"
+        "EspIdf/Hardware/EncoderGpio.cpp"
+        "EspIdf/Hardware/LedcPwm.cpp"
+        "EspIdf/Hardware/LedcTone.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        driver
+        esp_timer
+)

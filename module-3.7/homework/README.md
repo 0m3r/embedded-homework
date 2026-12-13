@@ -23,10 +23,15 @@ PB8 button ───→ DebouncedButton ────┘        │
 ```
 
 `SafeController` — platform-independent state machine. Він не залежить від
-HAL, GPIO, servo чи buzzer. STM32 та майбутній ESP-IDF варіант надають лише
+HAL, Arduino, ESP-IDF, GPIO, servo чи buzzer. Кожен framework надає лише
 hardware adapters.
 
 ## Реалізації
 
 - [`stm32`](stm32) — STM32F411, TIM4 encoder, TIM2 servo, TIM3 buzzer;
-- ESP32-S3 ESP-IDF — заплановано після перевірки STM32 на hardware.
+- [`arduino`](arduino) — ESP32-S3, Arduino GPIO polling і LEDC;
+- [`esp32-idf`](esp32-idf) — ESP32-S3, native ESP-IDF GPIO, LEDC та
+  `esp_timer`.
+
+ESP32-S3 pinout обох реалізацій однаковий: encoder CLK `GPIO4`, DT
+`GPIO5`, button `GPIO6`, SG90 `GPIO16`, buzzer `GPIO17`.

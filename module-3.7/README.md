@@ -9,5 +9,6 @@
 
 - [`homework`](homework) — умова, сценарій користувача й архітектура;
 - [`homework/stm32`](homework/stm32) — готовий варіант STM32F411;
+- [`homework/arduino`](homework/arduino) — ESP32-S3 Arduino framework;
+- [`homework/esp32-idf`](homework/esp32-idf) — ESP32-S3 native ESP-IDF;
 - [`docs/safe-dial-a4.pdf`](docs/safe-dial-a4.pdf) — A4 циферблат для друку;
-- ESP32-S3 ESP-IDF — наступний платформний варіант.
