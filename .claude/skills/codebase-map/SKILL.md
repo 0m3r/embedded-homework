@@ -89,8 +89,6 @@ description: Use when navigating, extending, building, or reviewing this embedde
 ```text
 .
 ├── README.md                         module index and board list
-├── lesson-01/                        reserved empty lesson folder
-├── lesson-02/                        reserved empty lesson folder
 ├── module-1.1/                       RLC measurement theory
 ├── module-1.2/                       LED electrical safety
 ├── module-1.3/                       ESP32-S3 blink exercises
@@ -140,6 +138,9 @@ description: Use when navigating, extending, building, or reviewing this embedde
 ├── module-3.6/                       incremental encoders
 │   ├── docs/                         quadrature signal diagram
 │   └── classwork/stm32/              encoder-servo firmware
+├── module-3.7/                       combination-safe mini-project
+│   ├── docs/                         printable encoder dial
+│   └── homework/stm32/               STM32 safe firmware
 └── .claude/skills/codebase-map/      navigation skill location
 ```
 ## Per-module documentation shape
