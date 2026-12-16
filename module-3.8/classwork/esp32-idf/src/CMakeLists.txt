@@ -1,0 +1,16 @@
+idf_component_register(
+    SRCS
+        "Application/EncoderServoController.cpp"
+        "Core/Hardware/PositionalServo.cpp"
+        "Core/Hardware/Sg90.cpp"
+        "Core/Sensor/IncrementalEncoder.cpp"
+        "EspIdf/Application.cpp"
+        "EspIdf/Hardware/LedcPwm.cpp"
+        "EspIdf/Hardware/Logger.cpp"
+        "EspIdf/Hardware/PcntEncoder.cpp"
+        "EspIdf/main.cpp"
+    INCLUDE_DIRS
+        "../include"
+    REQUIRES
+        driver
+)

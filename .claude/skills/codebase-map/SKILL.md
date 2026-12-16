@@ -138,9 +138,8 @@ description: Use when navigating, extending, building, or reviewing this embedde
 ├── module-3.6/                       incremental encoders
 │   ├── docs/                         quadrature signal diagram
 │   └── classwork/stm32/              encoder-servo firmware
-├── module-3.7/                       combination-safe mini-project
-│   ├── docs/                         printable encoder dial
-│   └── homework/stm32/               STM32 safe firmware
+├── module-3.7/                       safe: STM32, Arduino, ESP-IDF
+├── module-3.8/                       ESP-IDF PCNT encoder + LEDC servo
 └── .claude/skills/codebase-map/      navigation skill location
 ```
 ## Per-module documentation shape
