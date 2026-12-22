@@ -304,6 +304,13 @@ Classwork підтверджує одночасно:
 
 ## 16. Відео
 
+### UART на ESP32 українською
+
+[![UART на ESP32: основи серійного зв'язку](https://img.youtube.com/vi/BmplzMwIIQU/hqdefault.jpg)](https://www.youtube.com/watch?v=BmplzMwIIQU)
+
+Україномовний вступ до UART та практичної серійної комунікації на
+ESP32.
+
 ### UART: кадр, синхронізація та timing
 
 [![Understanding UART](https://img.youtube.com/vi/sTHckUyxwp8/hqdefault.jpg)](https://www.youtube.com/watch?v=sTHckUyxwp8)
