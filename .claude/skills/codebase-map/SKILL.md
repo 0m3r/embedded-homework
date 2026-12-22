@@ -140,6 +140,8 @@ description: Use when navigating, extending, building, or reviewing this embedde
 │   └── classwork/stm32/              encoder-servo firmware
 ├── module-3.7/                       safe: STM32, Arduino, ESP-IDF
 ├── module-3.8/                       ESP-IDF PCNT encoder + LEDC servo
+├── module-4.1/                       UART + encoder servo control
+│   └── classwork/multiboard/         shared ESP32/STM32 firmware
 └── .claude/skills/codebase-map/      navigation skill location
 ```
 ## Per-module documentation shape
