@@ -301,3 +301,33 @@ Classwork підтверджує одночасно:
 - однаковий baud rate і frame format;
 - роботу приймання, parser і передачі;
 - керування SG90 через UART та encoder.
+
+## 16. Відео
+
+### UART: кадр, синхронізація та timing
+
+[![Understanding UART](https://img.youtube.com/vi/sTHckUyxwp8/hqdefault.jpg)](https://www.youtube.com/watch?v=sTHckUyxwp8)
+
+Коротке наочне пояснення start bit, data bits, parity, stop bit і
+вибірки сигналу приймачем.
+
+### UART, I²C і SPI
+
+[![Serial Communications Explained: UART, I2C and SPI](https://img.youtube.com/vi/IyGwvGzrqp8/hqdefault.jpg)](https://www.youtube.com/watch?v=IyGwvGzrqp8)
+
+Порівняння трьох базових послідовних інтерфейсів. Частина про UART
+починається приблизно з `3:14`.
+
+### UART driver: polling, interrupts і ring buffer
+
+[![Write a UART driver](https://img.youtube.com/vi/wC9a0IkPA1A/hqdefault.jpg)](https://www.youtube.com/watch?v=wC9a0IkPA1A)
+
+Практична реалізація UART driver: від blocking polling до interrupts і
+кільцевого буфера.
+
+### UART через logic analyzer
+
+[![Decoding UART, I2C and a non-standard signal](https://img.youtube.com/vi/jocVpFqlpOo/hqdefault.jpg)](https://www.youtube.com/watch?v=jocVpFqlpOo)
+
+Захоплення реальних сигналів і декодування UART за допомогою logic
+analyzer.
