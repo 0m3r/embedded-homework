@@ -1,5 +1,55 @@
 #include "Hardware/UartPort.hpp"
 
+namespace {
+bool enableGpioClock(GPIO_TypeDef* port)
+{
+    if (port == GPIOA) {
+        __HAL_RCC_GPIOA_CLK_ENABLE();
+    } else if (port == GPIOB) {
+        __HAL_RCC_GPIOB_CLK_ENABLE();
+    } else if (port == GPIOC) {
+        __HAL_RCC_GPIOC_CLK_ENABLE();
+    } else if (port == GPIOD) {
+        __HAL_RCC_GPIOD_CLK_ENABLE();
+    } else if (port == GPIOE) {
+        __HAL_RCC_GPIOE_CLK_ENABLE();
+    } else if (port == GPIOH) {
+        __HAL_RCC_GPIOH_CLK_ENABLE();
+    } else {
+        return false;
+    }
+    return true;
+}
+
+bool enableUartClock(USART_TypeDef* instance)
+{
+    if (instance == USART1) {
+        __HAL_RCC_USART1_CLK_ENABLE();
+    } else if (instance == USART2) {
+        __HAL_RCC_USART2_CLK_ENABLE();
+    } else if (instance == USART6) {
+        __HAL_RCC_USART6_CLK_ENABLE();
+    } else {
+        return false;
+    }
+    return true;
+}
+
+bool interruptMatches(
+    USART_TypeDef* instance,
+    IRQn_Type interrupt)
+{
+    return (instance == USART1 && interrupt == USART1_IRQn) ||
+           (instance == USART2 && interrupt == USART2_IRQn) ||
+           (instance == USART6 && interrupt == USART6_IRQn);
+}
+
+bool isSinglePin(std::uint16_t pin)
+{
+    return pin != 0 && (pin & (pin - 1U)) == 0;
+}
+}
+
 UartPort* UartPort::active_ = nullptr;
 
 UartPort::UartPort(
@@ -17,18 +67,19 @@ UartPort::UartPort(
 bool UartPort::init()
 {
     if (active_ != nullptr ||
-        config_.instance != USART2 ||
-        config_.gpioPort != GPIOA ||
-        config_.txPin != GPIO_PIN_2 ||
-        config_.rxPin != GPIO_PIN_3 ||
+        !isSinglePin(config_.txPin) ||
+        !isSinglePin(config_.rxPin) ||
+        config_.txPin == config_.rxPin ||
         config_.baudRate == 0 ||
+        !interruptMatches(
+            config_.instance,
+            config_.interrupt) ||
         !rxBuffer_.valid() ||
-        !txBuffer_.valid()) {
+        !txBuffer_.valid() ||
+        !enableGpioClock(config_.gpioPort) ||
+        !enableUartClock(config_.instance)) {
         return false;
     }
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    __HAL_RCC_USART2_CLK_ENABLE();
 
     GPIO_InitTypeDef gpio = {};
     gpio.Pin = config_.txPin | config_.rxPin;
@@ -142,6 +193,16 @@ void UartPort::startTransmit()
 }
 
 extern "C" void USART2_IRQHandler()
+{
+    UartPort::handleInterrupt();
+}
+
+extern "C" void USART1_IRQHandler()
+{
+    UartPort::handleInterrupt();
+}
+
+extern "C" void USART6_IRQHandler()
 {
     UartPort::handleInterrupt();
 }
