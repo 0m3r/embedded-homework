@@ -10,3 +10,5 @@
   пропускна здатність, буферизація та діагностика;
 - [`classwork`](classwork) — ESP32-S3 і STM32F411: UART та encoder
   керують кутом SG90 через один shared controller.
+- [`homework`](homework) — двостороннє UART-керування LED кнопками між
+  ESP32-S3 і STM32F411.
