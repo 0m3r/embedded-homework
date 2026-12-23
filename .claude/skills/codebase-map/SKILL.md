@@ -143,6 +143,8 @@ description: Use when navigating, extending, building, or reviewing this embedde
 ├── module-4.1/                       UART + encoder servo control
 │   ├── classwork/                    shared ESP32/STM32 firmware
 │   └── homework/                     bidirectional button/LED UART
+├── module-4.2/                       I²C/TWI theory
+│   └── docs/                         I²C bus diagram
 └── .claude/skills/codebase-map/      navigation skill location
 ```
 ## Per-module documentation shape

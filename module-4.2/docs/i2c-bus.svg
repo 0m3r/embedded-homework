@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <style>
+    .title { font: 700 26px sans-serif; fill: #172033; }
+    .label { font: 600 18px sans-serif; fill: #172033; }
+    .small { font: 15px monospace; fill: #34405a; }
+    .device { fill: #eef4ff; stroke: #315ea8; stroke-width: 3; rx: 12; }
+    .target { fill: #effbf4; stroke: #32845b; stroke-width: 3; rx: 12; }
+    .wire-sda { stroke: #c03b45; stroke-width: 5; fill: none; }
+    .wire-scl { stroke: #315ea8; stroke-width: 5; fill: none; }
+    .thin { stroke: #34405a; stroke-width: 3; fill: none; }
+  </style>
+
+  <text x="500" y="40" text-anchor="middle" class="title">I²C bus: controller і кілька targets</text>
+
+  <rect x="60" y="180" width="210" height="150" class="device"/>
+  <text x="165" y="225" text-anchor="middle" class="label">Controller</text>
+  <text x="165" y="255" text-anchor="middle" class="small">ESP32 / STM32</text>
+  <text x="165" y="290" text-anchor="middle" class="small">SDA + SCL</text>
+
+  <line x1="270" y1="210" x2="940" y2="210" class="wire-sda"/>
+  <line x1="270" y1="270" x2="940" y2="270" class="wire-scl"/>
+  <text x="295" y="195" class="label" fill="#c03b45">SDA</text>
+  <text x="295" y="300" class="label" fill="#315ea8">SCL</text>
+
+  <line x1="370" y1="210" x2="370" y2="105" class="thin"/>
+  <line x1="455" y1="270" x2="455" y2="105" class="thin"/>
+  <polyline points="350,105 350,90 390,90 390,105" class="thin"/>
+  <polyline points="435,105 435,90 475,90 475,105" class="thin"/>
+  <line x1="370" y1="90" x2="370" y2="70" class="thin"/>
+  <line x1="455" y1="90" x2="455" y2="70" class="thin"/>
+  <line x1="370" y1="70" x2="455" y2="70" class="thin"/>
+  <text x="412" y="62" text-anchor="middle" class="small">3.3 V</text>
+  <text x="370" y="130" text-anchor="middle" class="small">Rpull-up</text>
+  <text x="455" y="150" text-anchor="middle" class="small">Rpull-up</text>
+
+  <rect x="350" y="350" width="170" height="100" class="target"/>
+  <rect x="590" y="350" width="170" height="100" class="target"/>
+  <rect x="830" y="350" width="140" height="100" class="target"/>
+  <text x="435" y="390" text-anchor="middle" class="label">Sensor</text>
+  <text x="435" y="420" text-anchor="middle" class="small">0x48</text>
+  <text x="675" y="390" text-anchor="middle" class="label">OLED</text>
+  <text x="675" y="420" text-anchor="middle" class="small">0x3C</text>
+  <text x="900" y="390" text-anchor="middle" class="label">RTC</text>
+  <text x="900" y="420" text-anchor="middle" class="small">0x68</text>
+
+  <line x1="410" y1="210" x2="410" y2="350" class="wire-sda"/>
+  <line x1="460" y1="270" x2="460" y2="350" class="wire-scl"/>
+  <line x1="650" y1="210" x2="650" y2="350" class="wire-sda"/>
+  <line x1="700" y1="270" x2="700" y2="350" class="wire-scl"/>
+  <line x1="875" y1="210" x2="875" y2="350" class="wire-sda"/>
+  <line x1="925" y1="270" x2="925" y2="350" class="wire-scl"/>
+
+  <text x="500" y="485" text-anchor="middle" class="small">Усі devices мають спільну GND; SDA і SCL — open-drain</text>
+</svg>
