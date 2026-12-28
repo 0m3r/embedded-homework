@@ -226,6 +226,12 @@ SDA = HIGH → NACK, підтвердження немає
 Під час читання controller підтверджує всі потрібні байти через ACK.
 Останній байт він завершує NACK, щоб target припинив передачу.
 
+![I²C frame: START, address, data, ACK і STOP](docs/i2c-frame.svg)
+
+На діаграмі перший frame містить 7-bit address, напрямок `R/W` і
+дев'ятий clock для `ACK`. Наступний frame передає вісім data bits від
+`D7` до `D0`, після чого йдуть `ACK` та `STOP`.
+
 ## 11. Запис у target
 
 Типовий запис значення `0x55` у register `0x10` target `0x3C`:
@@ -468,7 +474,28 @@ diagnostics.
 9. Додати timeout та error handling.
 10. За потреби зняти capture logic analyzer.
 
-## 24. Відео
+## 24. Основні матеріали
+
+### Офіційна документація ESP-IDF
+
+[I²C Driver — ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html)
+
+Документація описує сучасну bus-device architecture ESP-IDF:
+створення controller bus, додавання targets за адресами, `transmit()`,
+`receive()`, `transmit_receive()`, `probe()` та custom operations із
+явним керуванням `START`, `STOP` і `ACK/NACK`. Також розглянуто target
+mode, asynchronous callbacks, power management та IRAM-safe ISR.
+
+## 25. Відео
+
+### Практичний I²C tutorial від GreatScott!
+
+[![Electronic Basics #19: I2C and how to use it](https://img.youtube.com/vi/_fgWQ3TIhyE/hqdefault.jpg)](https://www.youtube.com/watch?v=_fgWQ3TIhyE)
+
+Структура frame `START → address → R/W → ACK → data → STOP` і
+практичне керування FM receiver `TEA5767` через Arduino `Wire`.
+Приклад показує розрахунок PLL за datasheet, перетворення значення у
+bytes, передавання п'яти control bytes і перевірку signals.
 
 ### Повний огляд I²C
 
