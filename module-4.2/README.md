@@ -9,7 +9,7 @@
 
 - [`THEORY.md`](THEORY.md) — протокол, адресація, pull-up резистори,
   timing, типові транзакції та діагностика;
-- [`docs/i2c-bus.svg`](docs/i2c-bus.svg) — топологія I²C bus.
+- [`docs/i2c-bus.svg`](docs/i2c-bus.svg) — топологія I²C bus;
+- [`classwork`](classwork) — неблокуючий I²C scanner для STM32F411.
 
-Практичні `classwork` і `homework` будуть додані після отримання
-завдання уроку.
+Classwork фізично перевірено з OLED на адресі `0x3C`.
