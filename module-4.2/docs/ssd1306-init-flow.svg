@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <style>
+    .title { font: 700 26px sans-serif; fill: #172033; }
+    .label { font: 600 18px sans-serif; fill: #172033; }
+    .small { font: 15px monospace; fill: #34405a; white-space: pre; }
+    .device { fill: #eef4ff; stroke: #315ea8; stroke-width: 3; rx: 12; }
+    .target { fill: #effbf4; stroke: #32845b; stroke-width: 3; rx: 12; }
+    .dec { fill: #fff8e6; stroke: #b7791f; stroke-width: 3; }
+    .error { fill: #fdeef0; stroke: #c03b45; stroke-width: 3; rx: 12; }
+    .thin { stroke: #34405a; stroke-width: 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#34405a"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="800" fill="#ffffff"/>
+  <text x="500" y="40" text-anchor="middle" class="title">SSD1306 128×64: ініціалізація і перший кадр</text>
+  <text x="500" y="68" text-anchor="middle" class="small">I²C 0x3C, control byte 0x00 — команди, 0x40 — пікселі</text>
+
+  <rect x="250" y="100" width="300" height="70" class="device"/>
+  <text x="400" y="141" text-anchor="middle" class="label">Живлення 3.3 V</text>
+  <line x1="400" y1="170" x2="400" y2="201" class="thin" marker-end="url(#arrow)"/>
+  <polygon points="400,203 585,250 400,297 215,250" class="dec"/>
+  <text x="400" y="256" text-anchor="middle" class="label">Адреса 0x3C відповідає ACK?</text>
+  <line x1="400" y1="297" x2="400" y2="328" class="thin" marker-end="url(#arrow)"/>
+  <rect x="250" y="330" width="300" height="70" class="device"/>
+  <text x="400" y="361" text-anchor="middle" class="label">Display OFF</text>
+  <text x="400" y="386" text-anchor="middle" class="small">AE</text>
+  <line x1="400" y1="400" x2="400" y2="443" class="thin" marker-end="url(#arrow)"/>
+  <rect x="250" y="445" width="300" height="70" class="device"/>
+  <text x="400" y="476" text-anchor="middle" class="label">Геометрія</text>
+  <text x="400" y="501" text-anchor="middle" class="small">A8 3F   D3 00   40</text>
+  <line x1="400" y1="515" x2="400" y2="558" class="thin" marker-end="url(#arrow)"/>
+  <rect x="250" y="560" width="300" height="70" class="device"/>
+  <text x="400" y="591" text-anchor="middle" class="label">Орієнтація і COM pins</text>
+  <text x="400" y="616" text-anchor="middle" class="small">A1   C8   DA 12</text>
+  <line x1="400" y1="630" x2="400" y2="673" class="thin" marker-end="url(#arrow)"/>
+  <rect x="250" y="675" width="300" height="70" class="device"/>
+  <text x="400" y="706" text-anchor="middle" class="label">Зображення</text>
+  <text x="400" y="731" text-anchor="middle" class="small">81 7F   A4   A6</text>
+  <rect x="650" y="100" width="300" height="70" class="device"/>
+  <text x="800" y="131" text-anchor="middle" class="label">Timing і напруги</text>
+  <text x="800" y="156" text-anchor="middle" class="small">D5 80   D9 22   DB 20</text>
+  <line x1="800" y1="170" x2="800" y2="213" class="thin" marker-end="url(#arrow)"/>
+  <rect x="650" y="215" width="300" height="70" class="device"/>
+  <text x="800" y="246" text-anchor="middle" class="label">Horizontal addressing</text>
+  <text x="800" y="271" text-anchor="middle" class="small">20 00</text>
+  <line x1="800" y1="285" x2="800" y2="328" class="thin" marker-end="url(#arrow)"/>
+  <rect x="650" y="330" width="300" height="70" class="device"/>
+  <text x="800" y="361" text-anchor="middle" class="label">Charge pump ON</text>
+  <text x="800" y="386" text-anchor="middle" class="small">8D 14</text>
+  <line x1="800" y1="400" x2="800" y2="443" class="thin" marker-end="url(#arrow)"/>
+  <rect x="650" y="445" width="300" height="70" class="device"/>
+  <text x="800" y="476" text-anchor="middle" class="label">Область запису</text>
+  <text x="800" y="501" text-anchor="middle" class="small">21 00 7F   22 00 07</text>
+  <line x1="800" y1="515" x2="800" y2="558" class="thin" marker-end="url(#arrow)"/>
+  <rect x="650" y="560" width="300" height="70" class="target"/>
+  <text x="800" y="591" text-anchor="middle" class="label">Кадр: control byte 0x40</text>
+  <text x="800" y="616" text-anchor="middle" class="small">1024 байти GDDRAM</text>
+  <line x1="800" y1="630" x2="800" y2="673" class="thin" marker-end="url(#arrow)"/>
+  <rect x="650" y="675" width="300" height="70" class="device"/>
+  <text x="800" y="706" text-anchor="middle" class="label">Display ON</text>
+  <text x="800" y="731" text-anchor="middle" class="small">AF</text>
+  <polyline points="550,710 610,710 610,135 648,135" class="thin" marker-end="url(#arrow)"/>
+  <text x="415" y="313" class="small">так</text>
+  <line x1="215" y1="250" x2="182" y2="250" class="thin" marker-end="url(#arrow)"/>
+  <text x="187" y="238" class="small">ні</text>
+  <rect x="20" y="210" width="160" height="80" class="error"/>
+  <text x="100" y="243" text-anchor="middle" class="label">Помилка</text>
+  <text x="100" y="268" text-anchor="middle" class="small">дроти, адреса</text>
+</svg>
